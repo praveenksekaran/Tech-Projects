@@ -24,10 +24,10 @@ def sendjsonmessage():
     _producer.send("json-events", {"event": "order_created", "amount":350})
     _producer.flush()
 
-def getsimplemessage():
+def getsimplemessage(topic:str):
     '''Read messages as plain text (any message can be decoded this way).'''
     _consumer = KafkaConsumer(
-        "test-events",
+        topic,
         bootstrap_servers = BOOTSTRAP_SERVERS,
         auto_offset_reset = "earliest",
         group_id = "my-python-simple-group",
@@ -42,10 +42,10 @@ def getsimplemessage():
     finally:
         _consumer.close()
 
-def getjsonmessage():
+def getjsonmessage(topic:str):
     '''Read JSON messages as Python dicts, skipping anything that is not JSON.'''
     _consumer = KafkaConsumer(
-        "json-events",
+        topic,
         bootstrap_servers = BOOTSTRAP_SERVERS,
         auto_offset_reset = "earliest",
         group_id = "my-python-json-group",
@@ -63,8 +63,8 @@ def getjsonmessage():
         _consumer.close()
 
 
-sendsimplemessage()
+#sendsimplemessage()
 #sendmessage()
-#getsimplemessage()
-#getjsonmessage()
+#getsimplemessage("orders")
+getjsonmessage("orders")
 
