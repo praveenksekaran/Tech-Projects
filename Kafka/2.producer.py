@@ -33,7 +33,7 @@ def post_many_events():
 
     customers = ["alice", "bob", "carol", "dave"]
 
-    for i in range(50):
+    for i in range(10):
         msg = {"order_id": i, "customer": random.choice(customers), "amount": round(random.uniform(5, 200), 2)}
         while True:
             try:
@@ -77,7 +77,7 @@ def print_count():
 def post_counts_events():
     p = Producer({"bootstrap.servers": "ec2-18-205-6-227.compute-1.amazonaws.com:9092", "linger.ms": 10})
 
-    for i in range(5):
+    for i in range(10):
         msg = {"order_id": i, "customer": random.choice(customers), "amount": round(random.uniform(5, 200), 2)}
         while True:
             try:
@@ -91,5 +91,5 @@ def post_counts_events():
     print_count()
 
 #post_event()
-#post_many_events()
-post_counts_events()
+post_many_events()
+#post_counts_events()

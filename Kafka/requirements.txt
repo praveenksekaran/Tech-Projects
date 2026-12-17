@@ -1,2 +1,4 @@
 confluent-kafka
 kafka-python
+testcontainers[kafka] 
+pytest
