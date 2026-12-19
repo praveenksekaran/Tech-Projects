@@ -135,37 +135,7 @@ This guide uses **Continuous Delivery** for Acceptance and Prod (manual approval
 
 You will collect these from GitHub deployments (environments) and from incident data (§10).
 
-### 1.5 Jenkins → GitHub Actions mapping
-
-| Jenkins | GitHub Actions | Notes |
-|---|---|---|
-| Jenkinsfile (Declarative) | `.github/workflows/*.yml` | YAML, not Groovy |
-| `agent` / node label | `runs-on:` (and optionally `container:`) | No controller or agents to maintain with GitHub-hosted runners |
-| `stage('x')` | A **job**, ordered with `needs:` | No `stages:` keyword |
-| `steps { sh '...' }` | `steps: - run: ...` | |
-| Shared Library | Reusable workflows (`workflow_call`) and composite actions | Version them with tags or SHAs |
-| `when { branch 'x' }` | `on:` filters (`branches`, `tags`, `paths`) and `if:` | |
-| `input` step | **Environment with required reviewers** | The job pauses until approved |
-| Credentials plugin | Secrets and Variables (repo, environment, org) and **OIDC** | Prefer OIDC for cloud access |
-| Multibranch pipeline | Native: every branch and PR is evaluated | No scan job needed |
-| `archiveArtifacts` / `junit` | `upload-artifact`, job summary (`$GITHUB_STEP_SUMMARY`) | |
-| `parallel` | Jobs without `needs:`, or `strategy.matrix` | |
-| `post { failure { ... } }` | `if: failure()` / `if: always()` steps, or a `workflow_run` workflow | |
-| Plugins | Marketplace actions, or plain `run:` with open-source CLIs | Fewer moving parts is better |
-
-Jenkins:
-
-```groovy
-pipeline {
-  agent { docker { image 'python:3.12-slim' } }
-  stages {
-    stage('Test')   { steps { sh 'pip install -r requirements-dev.txt && pytest' } }
-    stage('Deploy') { when { branch 'main' } steps { sh './deploy.sh dev' } }
-  }
-}
-```
-
-The same in GitHub Actions:
+### 1.5 GitHub Actions
 
 ```yaml
 name: ci-cd
