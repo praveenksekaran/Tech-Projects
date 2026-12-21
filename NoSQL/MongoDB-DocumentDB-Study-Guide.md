@@ -387,8 +387,14 @@ db.createCollection("reviews", {
 ```
 
 > hint to switch DB run `use` command
+> 
 > **Lab 3:** (1) Find all `paid` orders over 1,000 placed in the last 30 days. (2) Mark every `new` order older than 60 days as `cancelled`. (3) Create a `reviews` collection with validation and prove it rejects `rating: 9`.
+> 
 > **Checkpoint 3:** What is the difference between `$set` and replacing a document with `replaceOne`? What does `ordered: false` change?
+>
+> $set modifies specific fields while keeping the rest of the document intact, whereas replaceOne overwrites the entire document (except its _id) with a brand-new one.
+>
+> setting ordered: false allows bulk write operations to continue executing remaining tasks even if one of them fails.
 
 ---
 
