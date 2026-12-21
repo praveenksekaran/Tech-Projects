@@ -348,23 +348,23 @@ db.customers.distinct("country")
 
 ```javascript
 db.products.updateOne({ sku: "SKU-00001" }, { $set: { stock: 42 }, $currentDate: { updated_at: true } })
-db.products.updateMany({ category: "toys" }, { $inc: { stock: 10 } })
+db.products.updateMany({ category: "toys" }, { $inc: { stock: 10 } })        #adds or includes 10 to current stock
 
 // array operators
-db.customers.updateOne({ email: "asha@example.com" }, { $addToSet: { tags: "beta" } })
-db.customers.updateOne({ email: "asha@example.com" }, { $pull: { tags: "beta" } })
+db.customers.updateOne({ email: "asha@example.com" }, { $addToSet: { tags: "beta" } })      #adds a node/field. tags was not in the json. its get added.
+db.customers.updateOne({ email: "asha@example.com" }, { $pull: { tags: "beta" } })          #removes the field value. tag remain in json. value is removed.
 
 // upsert
 db.products.updateOne({ sku: "SKU-99999" }, { $setOnInsert: { name: "New item" }, $inc: { stock: 5 } }, { upsert: true })
 
 // atomic read-modify-write
-db.products.findOneAndUpdate({ sku: "SKU-00001", stock: { $gt: 0 } }, { $inc: { stock: -1 } }, { returnDocument: "after" })
+db.products.findOneAndUpdate({ sku: "SKU-00001", stock: { $gt: 0 } }, { $inc: { stock: -1 } }, { returnDocument: "after" })  #returns the record 
 ```
 
 ### 3.4 Delete
 
 ```javascript
-db.orders.deleteOne({ _id: ObjectId("...") })
+db.orders.deleteOne({ _id: ObjectId("...") })    # 6b2997b988810b8249fe64f0
 db.orders.deleteMany({ status: "cancelled", placed_at: { $lt: new Date("2025-01-01") } })
 ```
 
@@ -386,6 +386,7 @@ db.createCollection("reviews", {
 })
 ```
 
+> hint to switch DB run `use` command
 > **Lab 3:** (1) Find all `paid` orders over 1,000 placed in the last 30 days. (2) Mark every `new` order older than 60 days as `cancelled`. (3) Create a `reviews` collection with validation and prove it rejects `rating: 9`.
 > **Checkpoint 3:** What is the difference between `$set` and replacing a document with `replaceOne`? What does `ordered: false` change?
 
