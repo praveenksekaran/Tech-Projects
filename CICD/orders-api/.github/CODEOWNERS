@@ -1,0 +1,13 @@
+# Later patterns take precedence. With the ruleset "Require review from Code Owners",
+# a PR cannot merge until an owner of every touched path approves.
+*               @your-org/backend-devs
+/app/           @your-org/backend-devs
+/tests/         @your-org/backend-devs
+
+# Anything that changes HOW code reaches production needs the platform team.
+/.github/       @your-org/platform-team
+/infra/         @your-org/platform-team
+/scripts/       @your-org/platform-team
+/Dockerfile     @your-org/platform-team
+
+/ai/            @your-org/security-team
